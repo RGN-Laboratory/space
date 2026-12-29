@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RGN Space | RGN Laboratory</title>
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" href="logo.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Chakra+Petch:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #080808;
+        color: #f4f4f4;
+        font:
+          17px/1.6 "Chakra Petch",
+          sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .brand {
+        font-family: Orbitron, sans-serif;
+        line-height: 1.15;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      p {
+        color: #aaa;
+      }
+      :focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+      #bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 5vw;
+        position: sticky;
+        top: 0;
+        background: #080808dd;
+        border-bottom: 1px solid #ffffff26;
+        z-index: 2;
+      }
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+      }
+      header {
+        min-height: 92vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 50px 5vw;
+      }
+      .planet {
+        width: min(440px, 84vw);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        position: relative;
+        perspective: 900px;
+      }
+      .planet i {
+        position: absolute;
+        inset: 0;
+        border: 1px solid #ffffff55;
+        border-radius: 50%;
+        animation: spin 14s linear infinite;
+      }
+      .planet i::after {
+        content: "";
+        position: absolute;
+        top: -7px;
+        left: 50%;
+        width: 14px;
+        height: 14px;
+        background: #fff;
+        box-shadow:
+          -18px 0 0 -4px #aaa,
+          18px 0 0 -4px #aaa;
+      }
+      .planet img {
+        width: 64%;
+        height: 64%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 34px #fff6);
+        transition: transform 0.15s;
+      }
+      h1 {
+        font-size: clamp(2.2rem, 8vw, 5.2rem);
+        letter-spacing: 0.08em;
+        text-shadow: 0 0 30px #fff8;
+        margin: 28px 0 12px;
+      }
+      .btn {
+        font:
+          500 0.8rem Orbitron,
+          sans-serif;
+        color: #f4f4f4;
+        background: #080808;
+        border: 1px solid #888;
+        padding: 11px 18px;
+        cursor: pointer;
+        display: inline-block;
+        transition: 0.25s;
+        clip-path: polygon(
+          10px 0,
+          100% 0,
+          100% calc(100% - 10px),
+          calc(100% - 10px) 100%,
+          0 100%,
+          0 10px
+        );
+      }
+      .btn:hover {
+        background: #fff;
+        color: #000;
+      }
+      header .btn {
+        margin-top: 20px;
+      }
+      section {
+        max-width: 1150px;
+        margin: auto;
+        padding: 80px 5vw;
+      }
+      h2 {
+        font-size: clamp(1.5rem, 4vw, 2.4rem);
+        margin-bottom: 22px;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 20px 0;
+      }
+      input {
+        width: 100%;
+        accent-color: #fff;
+      }
+      #orbit {
+        display: block;
+        width: 100%;
+        height: 460px;
+        margin-top: 20px;
+        background: #000;
+        border: 1px solid #ffffff55;
+        border-radius: 20px;
+      }
+      #read {
+        margin-top: 14px;
+        font:
+          16px ui-monospace,
+          monospace;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        border: 1px solid #ffffff30;
+        background: #0b0b0be8;
+        padding: 28px;
+        border-radius: 50px 6px 6px 6px;
+        transition: 0.3s;
+      }
+      .card:hover {
+        border-color: #fff;
+        transform: translateY(-10px);
+        box-shadow: 0 22px 24px -12px #ffffff50;
+      }
+      h3 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+      #rocket {
+        position: fixed;
+        right: 14px;
+        bottom: 0;
+        width: 22px;
+        pointer-events: none;
+        z-index: 1;
+      }
+      footer {
+        border-top: 1px solid #ffffff26;
+        padding: 36px 5vw;
+        color: #999;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (max-width: 700px) {
+        #rocket {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+        #rocket {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <svg id="rocket" viewBox="0 0 24 70" aria-hidden="true">
+      <path
+        fill="#eee"
+        d="M12 0C20 9 20 24 18 38l6 12h-7l-1-5H8l-1 5H0l6-12C4 24 4 9 12 0Z"
+      />
+      <circle cx="12" cy="18" r="3.5" fill="#080808" />
+      <path fill="#999" d="M8 47h8l-4 22Z" />
+    </svg>
+    <nav>
+      <a class="brand" href="#top"><img src="logo.png" alt="" />RGN Space</a
+      ><a href="https://rgnlabs.in">RGN Laboratory</a>
+    </nav>
+    <header id="top">
+      <div class="planet">
+        <i></i><img id="logo" src="logo.png" alt="RGN Space emblem" />
+      </div>
+      <h1>RGN Space</h1>
+      <p>Space exploration, aerospace engineering and satellite systems.</p>
+      <a class="btn" href="#lab">Plan an orbit</a>
+    </header>
+    <section id="lab">
+      <h2>Orbit lab</h2>
+      <p>
+        Choose an altitude for a circular orbit around Earth. Drawn to scale,
+        with 1 second on screen equal to 10 minutes.
+      </p>
+      <div class="tabs"></div>
+      <label
+        >Altitude<input
+          type="range"
+          id="alt"
+          min="200"
+          max="36000"
+          step="1"
+          value="2000"
+      /></label>
+      <canvas
+        id="orbit"
+        role="img"
+        aria-label="Satellite circling Earth"
+      ></canvas>
+      <div id="read" role="status"></div>
+    </section>
+    <section>
+      <h2>What we explore</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Aerospace engineering</h3>
+          <p>Designing vehicles that fly through air and space.</p>
+        </article>
+        <article class="card">
+          <h3>Orbital mechanics</h3>
+          <p>The mathematics of orbits, transfers and trajectories.</p>
+        </article>
+        <article class="card">
+          <h3>Satellite technology</h3>
+          <p>Platforms and payloads that serve from orbit.</p>
+        </article>
+        <article class="card">
+          <h3>Spacecraft systems</h3>
+          <p>Power, thermal, communication and control working together.</p>
+        </article>
+        <article class="card">
+          <h3>Rocket propulsion</h3>
+          <p>How engines produce the thrust to leave the ground.</p>
+        </article>
+        <article class="card">
+          <h3>Space robotics</h3>
+          <p>Rovers, arms and autonomous systems beyond Earth.</p>
+        </article>
+        <article class="card">
+          <h3>Remote sensing</h3>
+          <p>Observing land, ocean and atmosphere from above.</p>
+        </article>
+        <article class="card">
+          <h3>Space science and astronomy applications</h3>
+          <p>Putting observations of the universe to use.</p>
+        </article>
+      </div>
+    </section>
+    <footer>
+      <span>© 2026 RGN Laboratory. All rights reserved.</span
+      ><a href="https://github.com/RGN-Laboratory">GitHub</a>
+    </footer>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      const oc = $("#orbit"),
+        o = oc.getContext("2d"),
+        cv = $("#bg"),
+        c = cv.getContext("2d"),
+        slider = $("#alt");
+      let W,
+        H,
+        w,
+        h,
+        angle = -1,
+        last = 0,
+        mx = 0,
+        warp = 0,
+        sy = scrollY;
+      for (const [n, v] of [
+        ["Low orbit, 400 km", 400],
+        ["Navigation, 20 200 km", 20200],
+        ["Geostationary, 35 786 km", 35786],
+      ]) {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.textContent = n;
+        b.onclick = () => {
+          slider.value = v;
+          info();
+        };
+        $(".tabs").append(b);
+      }
+      function orbit() {
+        const r = 6371 + +slider.value;
+        return {
+          r,
+          v: Math.sqrt(398600 / r),
+          T: 2 * Math.PI * Math.sqrt(r ** 3 / 398600),
+        };
+      }
+      function info() {
+        const { v, T } = orbit();
+        $("#read").textContent =
+          `Altitude ${(+slider.value).toLocaleString("en-IN")} km. Speed ${v.toFixed(2)} km/s. One orbit takes ${Math.floor(T / 3600)} h ${Math.floor((T % 3600) / 60)} min.`;
+        if (still && w) space();
+      }
+      slider.oninput = info;
+      function space() {
+        const { r } = orbit(),
+          k = (Math.min(w, h) / 2 - 18) / 42371,
+          E = 6371 * k,
+          R = r * k,
+          X = w / 2,
+          Y = h / 2;
+        o.clearRect(0, 0, w, h);
+        const g = o.createRadialGradient(X - E * 0.4, Y - E * 0.4, 2, X, Y, E);
+        g.addColorStop(0, "#eee");
+        g.addColorStop(1, "#333");
+        o.fillStyle = g;
+        o.beginPath();
+        o.arc(X, Y, E, 0, 7);
+        o.fill();
+        o.strokeStyle = "#777";
+        o.setLineDash([4, 6]);
+        o.beginPath();
+        o.arc(X, Y, R, 0, 7);
+        o.stroke();
+        o.setLineDash([]);
+        const x = X + R * Math.cos(angle),
+          y = Y + R * Math.sin(angle);
+        o.fillStyle = "#fff";
+        o.fillRect(x - 4, y - 4, 8, 8);
+        o.fillRect(x - 14, y - 2, 8, 4);
+        o.fillRect(x + 6, y - 2, 8, 4);
+      }
+      const S = Array.from({ length: 220 }, () => ({
+        x: Math.random() - 0.5,
+        y: Math.random() - 0.5,
+        z: Math.random(),
+      }));
+      function sky(dt) {
+        c.clearRect(0, 0, W, H);
+        warp += (Math.min(Math.abs(scrollY - sy) / 60, 1) - warp) * 0.08;
+        sy = scrollY;
+        for (const s of S) {
+          s.z -= dt * (0.00004 + warp * 0.0006);
+          if (s.z <= 0.05) s.z = 1;
+          const x = W / 2 + ((s.x * W) / s.z) * 0.6 + mx * (1 - s.z) * 60,
+            y = H / 2 + ((s.y * H) / s.z) * 0.6;
+          c.strokeStyle = `rgba(255,255,255,${(1 - s.z) * 0.8 + 0.1})`;
+          c.lineWidth = (1 - s.z) * 2 + 0.4;
+          c.beginPath();
+          c.moveTo(x, y);
+          c.lineTo(
+            x + (x - W / 2) * warp * 0.12 + 1,
+            y + (y - H / 2) * warp * 0.12,
+          );
+          c.stroke();
+        }
+      }
+      function frame(t) {
+        const dt = Math.min(t - last, 50);
+        last = t;
+        angle += (((dt / 1000) * 600) / orbit().T) * Math.PI * 2;
+        space();
+        sky(dt);
+        const p =
+          scrollY / Math.max(1, document.documentElement.scrollHeight - H);
+        $("#rocket").style.transform = `translateY(${-p * (H - 150)}px)`;
+        requestAnimationFrame(frame);
+      }
+      function size() {
+        W = cv.width = innerWidth;
+        H = cv.height = innerHeight;
+        w = oc.width = oc.clientWidth;
+        h = oc.height = oc.clientHeight;
+        if (still) {
+          space();
+          sky(0);
+        }
+      }
+      addEventListener("resize", size);
+      size();
+      info();
+      if (!still) {
+        requestAnimationFrame(frame);
+        addEventListener("pointermove", (e) => {
+          mx = e.clientX / W - 0.5;
+          const my = e.clientY / H - 0.5;
+          $("#logo").style.transform =
+            `rotateY(${mx * 28}deg) rotateX(${-my * 28}deg)`;
+        });
+      }
+    </script>
+  </body>
+</html>
