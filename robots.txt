@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://space.rgnlabs.in/sitemap.xml
